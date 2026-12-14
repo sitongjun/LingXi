@@ -1,0 +1,7 @@
+{
+  "name": "lingxi-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Native WeChat mini program, no npm dependencies",
+  "scripts": { "test": "node --test tests/*.test.js", "preview": "node ../tools/mini-preview/server.cjs" }
+}

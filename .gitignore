@@ -11,3 +11,8 @@ build.log
 monitor*.log
 __pycache__/
 build_gcc/
+miniprogram/project.private.config.json
+node_modules/
+output/miniprogram/
+.tmp/
+stm32/LingXi_STM32/APP/link/wifi_config.h

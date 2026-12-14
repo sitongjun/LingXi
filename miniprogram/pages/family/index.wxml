@@ -1,0 +1,53 @@
+<import src="../../templates/common.wxml"/>
+<view class="page {{state.profile.largeText ? 'large' : ''}}">
+  <view class="rise"><view class="eyebrow">OUR FAMILY</view><view class="heading">因为家人，所以用心</view><view class="sub">每一位家人，都是这个家的一束光</view></view>
+  <view class="spacer"/>
+  <template is="notice" data="{{mode,error,loading}}"/>
+  <block wx:if="{{state}}">
+    <view class="portrait rise d1">
+      <view class="row"><view class="grow"><view class="eyebrow" style="color:#C0705A">FAMILY PORTRAIT · 家庭画像</view><view class="portrait-title">{{state.profile.homeName}}</view><view class="portrait-motto">“{{state.profile.motto || '一家人，常相伴'}}”</view></view></view>
+      <view class="stage">
+        <view class="stage-glow"/><view class="stage-ring"/>
+        <view class="house stage-house" style="animation:none"><view class="smoke"/><view class="smoke s2"/><view class="smoke s3"/><view class="house-chimney"/><view class="house-roof"/><view class="house-body"><view class="house-win w1 {{state.devices[0].on ? 'lit' : ''}}"/><view class="house-win w2 {{state.devices[1].on ? 'lit' : ''}}"/><view class="house-door"/><text class="house-heart">❤</text></view></view>
+        <view wx:for="{{orbit}}" wx:key="id" class="orbit" style="left:{{item.x}}%;top:{{item.y}}%">
+          <view class="avatar avatar-sm floaty" style="background:{{item.color}};animation-delay:{{item.delay}}s">{{item.avatar}}</view>
+          <text class="orbit-name">{{item.name}}</text>
+        </view>
+        <view wx:if="{{!orbit.length}}" class="orbit" style="left:50%;top:88%;width:360rpx;margin-left:-180rpx"><text class="orbit-name">添加家人后，他们会围在家的身边</text></view>
+      </view>
+      <view class="portrait-stats">
+        <view class="p-stat"><view class="p-stat-v">{{state.portrait.days}}</view><view class="p-stat-k">守护天数</view></view>
+        <view class="p-stat"><view class="p-stat-v">{{state.portrait.memberCount}}</view><view class="p-stat-k">位家人</view></view>
+        <view class="p-stat"><view class="p-stat-v">{{state.portrait.comfortText}}</view><view class="p-stat-k">近7天舒适</view></view>
+        <view class="p-stat"><view class="p-stat-v">{{state.portrait.actions}}</view><view class="p-stat-k">次照顾</view></view>
+      </view>
+      <view class="rhythm">🕰 {{state.portrait.rhythm}}</view>
+      <view><text wx:for="{{state.portrait.tags}}" wx:key="*this" class="tag">#{{item}}</text></view>
+    </view>
+
+    <view class="section-head rise d2"><view><view class="section-title">家庭成员</view><view class="section-sub">标记“紧急联系人”的家人会排在最前</view></view><button class="primary small" bindtap="addMember">＋ 添加</button></view>
+    <view wx:if="{{!state.members.length}}" class="card empty rise d2"><text class="empty-icon">👨‍👩‍👧</text>还没有家人信息<view class="caption">添加老人、子女、邻居或护工，一键就能联系</view></view>
+    <view wx:for="{{state.members}}" wx:key="id" class="card member-card rise d3">
+      <view class="avatar avatar-sm" style="background:{{item.color}}">{{item.avatar}}</view>
+      <view class="grow" bindtap="editMember" data-id="{{item.id}}">
+        <view class="list-title">{{item.name}} <text wx:if="{{item.emergency}}" class="pill pill-red">紧急</text></view>
+        <view class="caption">{{item.relation}}{{item.phone ? ' · ' + item.phone : ' · 未填电话'}}</view>
+        <view wx:if="{{item.note}}" class="caption">📝 {{item.note}}</view>
+      </view>
+      <button wx:if="{{item.phone}}" class="secondary icon-btn" bindtap="callMember" data-name="{{item.name}}" data-phone="{{item.phone}}">📞</button>
+      <button class="ghost icon-btn" bindtap="editMember" data-id="{{item.id}}">✎</button>
+    </view>
+
+    <view class="card section rise d4" wx:if="{{form}}">
+      <view class="section-title">🏡 我们的家</view>
+      <view class="label">家庭名称</view><input value="{{form.homeName}}" bindinput="input" data-field="homeName" maxlength="20" placeholder="例如：温暖的家"/>
+      <view class="label">家庭寄语</view><input value="{{form.motto}}" bindinput="input" data-field="motto" maxlength="24" placeholder="例如：一家人，常相伴"/>
+      <view class="row setting-row"><view><view class="list-title">大字关怀模式</view><view class="caption">放大文字与按钮，老人看得更清楚</view></view><switch checked="{{form.largeText}}" bindchange="large" color="#EE6F57"/></view>
+      <button class="primary full spacer" bindtap="save" disabled="{{busy}}">保存家庭信息</button>
+      <view class="field-note">家庭资料与成员只保存在这台手机上，不会上传；拨号前都会再确认一次。</view>
+    </view>
+
+    <view class="card row rise d5" bindtap="go" data-page="settings"><view class="grow"><view class="list-title">⚙️ 设置与连接</view><view class="sub">提醒阈值 · 数据来源 · 历史记录</view></view><text class="link">进入 ›</text></view>
+    <view class="card card-lilac rise d6"><view class="list-title">关于灵犀</view><view class="sub spacer">STM32 本地守护 · ESP32 语音陪伴 · 微信远程关怀</view><view class="field-note">不包含医疗诊断、自动急救或付费养老服务。</view></view>
+  </block>
+</view>

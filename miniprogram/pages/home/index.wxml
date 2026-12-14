@@ -1,0 +1,51 @@
+<import src="../../templates/common.wxml"/>
+<view class="page {{state.profile.largeText ? 'large' : ''}}">
+  <view class="topbar rise"><view><view class="brand">灵犀 LINGXI</view><view class="brand-sub">让关心，离家更近一点</view></view><text class="pill home-pill">🏡 {{state.profile.homeName || '温暖的家'}}</text></view>
+  <template is="notice" data="{{mode, error, loading}}"/>
+  <block wx:if="{{state}}">
+    <view class="hero hero-{{state.part.key}} mood-{{state.mood}} rise d1">
+      <view class="hero-orb"/>
+      <block wx:if="{{state.part.key === 'night'}}"><view class="star" style="left:12%;top:20%"/><view class="star" style="left:46%;top:12%;animation-delay:.8s"/><view class="star" style="left:30%;top:58%;animation-delay:1.5s"/><view class="star" style="left:62%;top:40%;animation-delay:2s"/></block>
+      <view class="house-wrap"><view class="house"><view class="smoke"/><view class="smoke s2"/><view class="smoke s3"/><view class="house-chimney"/><view class="house-roof"/><view class="house-body"><view class="house-win w1 {{state.devices[0].on ? 'lit' : ''}}"/><view class="house-win w2 {{state.devices[1].on ? 'lit' : ''}}"/><view class="house-door"/></view></view></view>
+      <view class="row hero-top"><text class="hero-greet">{{state.part.icon}} {{state.greeting}}</text><text class="glass-pill"><text class="dot dot-{{state.mood}}"/>{{state.online ? (state.over ? '正在提醒' : '守护中') : '离线'}}</text></view>
+      <view class="hero-title">{{state.status}}</view>
+      <view class="hero-line">{{state.over ? '温湿度超过了你设定的范围，去看看吧' : state.part.line}}</view>
+      <view class="row hero-stats">
+        <view class="hero-stat"><view class="hero-stat-v">{{state.temperatureText}}°</view><view class="hero-stat-k">室温</view></view><view class="hero-sep"/>
+        <view class="hero-stat"><view class="hero-stat-v">{{state.humidityText}}%</view><view class="hero-stat-k">湿度</view></view><view class="hero-sep"/>
+        <view class="hero-stat"><view class="hero-stat-v">{{state.lightsOn}}</view><view class="hero-stat-k">盏灯亮着</view></view>
+      </view>
+    </view>
+
+    <view class="section-head rise d2"><view><view class="section-title">一家人</view><view class="section-sub">{{state.memberCount ? state.memberCount + ' 位家人一起守护' : '把家人加进来，一起守护'}}</view></view><button class="link" bindtap="tab" data-page="family">家庭画像 ›</button></view>
+    <view class="member-strip rise d2">
+      <view wx:for="{{state.members}}" wx:key="id" class="member" bindtap="callMember" data-name="{{item.name}}" data-phone="{{item.phone}}" wx:if="{{item.phone}}">
+        <view class="avatar floaty" style="background:{{item.color}};animation-delay:{{item.delay}}s">{{item.avatar}}<text wx:if="{{item.emergency}}" class="sos">紧急</text></view>
+        <view class="member-name">{{item.name}}</view><view class="member-rel">📞 {{item.relation}}</view>
+      </view>
+      <view wx:for="{{state.members}}" wx:key="id" class="member" wx:if="{{!item.phone}}" bindtap="tab" data-page="family">
+        <view class="avatar floaty" style="background:{{item.color}};animation-delay:{{item.delay}}s">{{item.avatar}}</view>
+        <view class="member-name">{{item.name}}</view><view class="member-rel">{{item.relation}}</view>
+      </view>
+      <view class="member" bindtap="go" data-page="member"><view class="avatar avatar-add">＋</view><view class="member-name">添加家人</view><view class="member-rel">多一份牵挂</view></view>
+    </view>
+
+    <view class="section-head rise d3"><view><view class="section-title">家的温度</view><view class="section-sub">{{state.stale ? '读数已过期或设备不可用' : '采样于 ' + state.updatedText}}</view></view><button class="link" bindtap="tab" data-page="trends">历史趋势 ›</button></view>
+    <view class="rise d3"><text class="comfort tone-{{state.comfort.tone}}">{{state.comfort.tone === 'cozy' ? '😊' : '🤔'}} 体感{{state.comfort.text}}</text></view>
+    <view class="grid spacer rise d3">
+      <view class="env env-temp"><view class="row"><text class="sub">室内温度</text><text class="env-icon">🌡️</text></view><view class="number">{{state.temperatureText}}<text class="unit">°C</text></view><view class="bar"><view class="bar-fill bar-temp" style="width:{{state.tempBar}}%"/></view><view class="caption spacer">提醒线 {{state.limits.temperature}}°C</view></view>
+      <view class="env env-humi"><view class="row"><text class="sub">空气湿度</text><text class="env-icon">💧</text></view><view class="number">{{state.humidityText}}<text class="unit">%</text></view><view class="bar"><view class="bar-fill bar-humi" style="width:{{state.humiBar}}%"/></view><view class="caption spacer">提醒线 {{state.limits.humidity}}%</view></view>
+    </view>
+    <view class="card card-honey row spacer rise d4" bindtap="tab" data-page="devices"><view class="grow"><view class="list-title">☀️ 光照 {{state.ambientText}}% · 灯光 {{state.brightnessText}}%</view><view class="caption">{{state.autoLight ? '光敏自动调光中，天暗了灯会自己亮一点' : '手动固定亮度'}}</view></view><text class="link">调节 ›</text></view>
+
+    <view class="section-head rise d5"><view><view class="section-title">一键生活</view><view class="section-sub">把常用的事，变成一下轻点</view></view><button class="link" bindtap="go" data-page="scenes">全部 ›</button></view>
+    <view class="grid rise d5">
+      <button class="tile tile-home" bindtap="go" data-page="scenes"><text class="tile-emoji">🏡</text><view class="tile-title">温暖回家</view><view class="tile-sub">点亮客厅与卧室</view></button>
+      <button class="tile tile-sleep" bindtap="go" data-page="scenes"><text class="tile-emoji" style="animation-delay:.6s">🌙</text><view class="tile-title">安心入睡</view><view class="tile-sub">熄灯，报警继续守护</view></button>
+    </view>
+
+    <view class="card card-warm row section rise d6"><view class="grow"><view class="list-title">💌 一句问候，就是安心</view><view class="sub">{{state.memberCount ? '选一位家人，马上打个电话' : '先添加一位你信任的家人'}}</view></view><button class="primary small" bindtap="callFamily">联系家人</button></view>
+    <view class="card row rise d7" bindtap="tab" data-page="alerts"><view class="grow"><view class="list-title">🔔 守护消息 <text class="pill {{state.unread ? 'pill-red' : 'pill-green'}}">{{state.unread}} 条未读</text></view><view class="sub">环境提醒、设备动态和家庭日志</view></view><text class="link">查看 ›</text></view>
+    <view class="center caption section">“{{state.profile.motto || '一家人，常相伴'}}” · 灵犀守护第 {{state.portrait.days}} 天</view>
+  </block>
+</view>

@@ -38,7 +38,17 @@
 - [ ] M3 创新功能：大模型生成规则、STM32 本地执行、多级容灾
 - [ ] M4 数据层：MQTT / EMQX / MySQL / 看板
 
+## 微信小程序（新增）
+
+`miniprogram/` 已提供七个原生页面、可交互本机演示、HTTP 接口适配层和自动测试；真实 EMQX/MySQL 后端与硬件联调尚未完成。
+
+- 新手导入与演示步骤：[小程序使用说明](miniprogram/README.md)
+- 后续接入契约和照片核对：[接口与硬件联调](docs/小程序接口与硬件联调.md)
+- 电脑先看界面：运行 `node tools/mini-preview/server.cjs`，打开 `http://127.0.0.1:4173`。
+
 ## 编译与下载（STM32）
+
+首次编译前：把 `stm32/LingXi_STM32/APP/link/wifi_config.example.h` 复制为 `wifi_config.h`，填写 ESP-01 要连的 2.4GHz 热点（该文件不提交）。
 
 ```powershell
 python tools\build_stm32.py stm32\LingXi_STM32     # ARM GCC 编译（Keil 评估版有 32KB 限制）

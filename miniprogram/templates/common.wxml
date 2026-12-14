@@ -1,0 +1,5 @@
+<template name="notice">
+  <view class="mode-note {{mode === 'demo' ? '' : 'api-note'}}"><text class="dot {{mode === 'demo' ? '' : 'dot-calm'}}"/>{{mode === 'demo' ? '演示空间 · 数据与操作仅用于体验' : (mode === 'mqtt' ? '云端连接 · 数据来自家中设备' : '服务连接 · 以设备回执为准')}}</view>
+  <view wx:if="{{error}}" class="error-box">{{error}} · 当前内容可能不是最新状态，请下拉重试</view>
+  <view wx:if="{{loading}}" class="loading-box"><text class="loading-heart">🧡</text>正在看看家里怎么样…</view>
+</template>

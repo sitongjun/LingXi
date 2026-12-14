@@ -408,6 +408,11 @@
           <GroupName>StdPeriph_Driver</GroupName>
           <Files>
             <File>
+              <FileName>stm32f10x_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Libraries\STM32F10x_StdPeriph_Driver\src\stm32f10x_adc.c</FilePath>
+            </File>
+            <File>
               <FileName>stm32f10x_fsmc.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Libraries\STM32F10x_StdPeriph_Driver\src\stm32f10x_fsmc.c</FilePath>
@@ -457,6 +462,16 @@
         <Group>
           <GroupName>APP</GroupName>
           <Files>
+            <File>
+              <FileName>esp01.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\APP\link\esp01.c</FilePath>
+            </File>
+            <File>
+              <FileName>light.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\APP\sensor\light.c</FilePath>
+            </File>
             <File>
               <FileName>dht11.c</FileName>
               <FileType>1</FileType>

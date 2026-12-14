@@ -1,0 +1,27 @@
+# 灵犀居家安全管家 EMQX + MySQL 本地/云端基础设施
+# 启动前请先打开 Docker Desktop，然后在本目录执行：docker compose up -d
+services:
+  emqx:
+    image: emqx/emqx:5.8
+    container_name: lingxi-emqx
+    restart: unless-stopped
+    ports:
+      - "1883:1883"     # MQTT (ESP8266-01S / ESP32 / 服务端接入)
+      - "8083:8083"     # MQTT over WebSocket
+      - "18083:18083"   # EMQX 控制台 (默认 admin / public)
+
+  mysql:
+    image: mysql:8.0
+    container_name: lingxi-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-lingxi123456}
+      MYSQL_DATABASE: lingxi
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+volumes:
+  mysql_data:

@@ -1,0 +1,30 @@
+<view class="page {{large ? 'large' : ''}}">
+  <view class="center rise">
+    <view class="avatar avatar-lg preview-avatar floaty" style="background:{{form.color}}">{{form.avatar}}</view>
+    <view class="heading">{{form.name || (isNew ? '新的家人' : '家人资料')}}</view>
+    <view class="sub">{{form.relation || '选一个与家的关系'}}{{form.emergency ? ' · 紧急联系人' : ''}}</view>
+  </view>
+
+  <view class="card section rise d1">
+    <view class="label" style="margin-top:0">头像</view>
+    <view class="picker-row"><button wx:for="{{avatars}}" wx:key="*this" class="emoji-opt {{form.avatar === item ? 'active' : ''}}" bindtap="pickAvatar" data-value="{{item}}">{{item}}</button></view>
+    <view class="label">家庭色</view>
+    <view class="picker-row"><button wx:for="{{colors}}" wx:key="*this" class="color-opt {{form.color === item ? 'active' : ''}}" style="background:{{item}}" bindtap="pickColor" data-value="{{item}}"></button></view>
+  </view>
+
+  <view class="card rise d2">
+    <view class="label" style="margin-top:0">称呼</view>
+    <input value="{{form.name}}" bindinput="input" data-field="name" maxlength="12" placeholder="例如：奶奶、小明、王阿姨"/>
+    <view class="label">与家的关系</view>
+    <view class="chip-row"><button wx:for="{{relations}}" wx:key="*this" class="chip {{form.relation === item ? 'active' : ''}}" bindtap="pickRelation" data-value="{{item}}">{{item}}</button></view>
+    <view class="label">电话</view>
+    <input value="{{form.phone}}" bindinput="input" data-field="phone" type="text" maxlength="21" placeholder="可拨打的手机或座机（选填）"/>
+    <view class="label">备注</view>
+    <input value="{{form.note}}" bindinput="input" data-field="note" maxlength="40" placeholder="例如：每周日回家吃饭 / 住在隔壁楼"/>
+    <view class="row setting-row" style="border:0"><view><view class="list-title">紧急联系人</view><view class="caption">首页一键联系时排在最前</view></view><switch checked="{{form.emergency}}" bindchange="emergency" color="#EE6F57"/></view>
+  </view>
+
+  <button class="primary full rise d3" bindtap="save">{{isNew ? '把 TA 加进家里' : '保存修改'}}</button>
+  <button wx:if="{{!isNew}}" class="danger full spacer rise d4" bindtap="remove">移除这位家人</button>
+  <view class="field-note center">资料只保存在本机，用于展示与一键拨号。</view>
+</view>

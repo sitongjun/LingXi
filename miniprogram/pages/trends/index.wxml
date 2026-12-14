@@ -1,0 +1,19 @@
+<import src="../../templates/common.wxml"/>
+<view class="page {{state.profile.largeText ? 'large' : ''}}">
+  <view class="rise"><view class="eyebrow">A COMFORTABLE EVERYDAY</view><view class="heading">读懂家的每一次变化</view><view class="sub">历史会自动保存在手机上，最多保留 7 天</view></view>
+  <view class="spacer"/>
+  <template is="notice" data="{{mode,error,loading}}"/>
+  <view class="chip-row rise d1"><button class="chip {{metric === 'temperature' ? 'active' : ''}}" bindtap="chooseMetric" data-metric="temperature">🌡️ 温度</button><button class="chip {{metric === 'humidity' ? 'active' : ''}}" bindtap="chooseMetric" data-metric="humidity">💧 湿度</button></view>
+  <view class="card rise d2">
+    <view class="row"><view class="list-title">{{metric === 'temperature' ? '温度变化' : '湿度变化'}}</view><text class="pill">{{periodText}}</text></view>
+    <view class="chip-row"><button class="chip {{period === 6 ? 'active' : ''}}" bindtap="choosePeriod" data-period="6">6 小时</button><button class="chip {{period === 24 ? 'active' : ''}}" bindtap="choosePeriod" data-period="24">24 小时</button><button class="chip {{period === 168 ? 'active' : ''}}" bindtap="choosePeriod" data-period="168">7 天</button></view>
+    <canvas id="trend" canvas-id="trend" class="chart"/>
+    <view wx:if="{{!summary}}" class="empty">这个时段还没有采样，等设备上报后会自动记录</view>
+    <view class="caption">实线：采样值（{{unit}}） · 虚线：提醒线</view>
+  </view>
+  <view wx:if="{{summary}}" class="card rise d3">
+    <view class="row"><view class="stat-box"><view class="caption">最低</view><view class="stat-value">{{summary.min}}</view></view><view class="stat-box"><view class="caption">平均</view><view class="stat-value">{{summary.avg}}</view></view><view class="stat-box"><view class="caption">最高</view><view class="stat-value">{{summary.max}}</view></view></view>
+    <view class="caption spacer">根据 {{summary.count}} 条样本计算 · 本机共保存 {{state.historyCount}} 条历史；缺失时不补造数据。</view>
+  </view>
+  <button class="secondary full rise d4" bindtap="go" data-page="settings">调整提醒线</button>
+</view>

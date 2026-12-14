@@ -64,6 +64,47 @@ void TIM2_IRQHandler(void)
 	}
 }
 
+/* ---------- 灯光软件 PWM：PB5(DS0)、PE5(DS1) 都没有可用的定时器通道 ---------- */
+static volatile u8 pwm_cnt = 0;
+static volatile u8 pwm_duty[2] = { 0, 0 };
+
+static void light_pwm_init(void)
+{
+	TIM_TimeBaseInitTypeDef tb;
+	NVIC_InitTypeDef nvic;
+
+	RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM6, ENABLE);
+	TIM_TimeBaseStructInit(&tb);
+	tb.TIM_Prescaler = 72 - 1;        /* 1MHz */
+	tb.TIM_Period = 50 - 1;           /* 20kHz 中断，100 级 -> 200Hz */
+	TIM_TimeBaseInit(TIM6, &tb);
+	TIM_ITConfig(TIM6, TIM_IT_Update, ENABLE);
+
+	nvic.NVIC_IRQChannel = TIM6_IRQn;
+	nvic.NVIC_IRQChannelPreemptionPriority = 2;
+	nvic.NVIC_IRQChannelSubPriority = 0;
+	nvic.NVIC_IRQChannelCmd = ENABLE;
+	NVIC_Init(&nvic);
+	TIM_Cmd(TIM6, ENABLE);
+}
+
+void TIM6_IRQHandler(void)
+{
+	u8 c;
+	TIM6->SR = 0;
+	c = pwm_cnt + 1;
+	if (c >= 100) c = 0;
+	pwm_cnt = c;
+	/* LED 低电平亮：计数小于占空比时拉低 */
+	GPIOB->BSRR = (c < pwm_duty[0]) ? ((u32)GPIO_Pin_5 << 16) : GPIO_Pin_5;
+	GPIOE->BSRR = (c < pwm_duty[1]) ? ((u32)GPIO_Pin_5 << 16) : GPIO_Pin_5;
+}
+
+void bsp_light_duty(u8 ch, u8 duty)
+{
+	if (ch < 2) pwm_duty[ch] = duty > 100 ? 100 : duty;
+}
+
 u32 millis(void)
 {
 	return g_ms;
@@ -115,6 +156,7 @@ void bsp_init(void)
 
 	debug_uart_init(115200);
 	tick_timer_init();
+	light_pwm_init();
 }
 
 u8 bsp_key_scan(void)

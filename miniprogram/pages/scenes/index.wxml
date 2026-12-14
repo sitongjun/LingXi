@@ -1,0 +1,14 @@
+<import src="../../templates/common.wxml"/>
+<view class="page {{state.profile.largeText ? 'large' : ''}}">
+  <view class="rise"><view class="eyebrow">LITTLE ROUTINES</view><view class="heading">生活，有自己的节奏</view><view class="sub">把常用操作，变成一个轻松的动作</view></view>
+  <view class="spacer"/>
+  <template is="notice" data="{{mode,error,loading}}"/>
+  <view wx:for="{{scenes}}" wx:key="id" class="tile tile-{{item.id}} rise d{{index + 1}}" style="margin-bottom:24rpx">
+    <view class="row"><text class="tile-emoji" style="animation-delay:{{index * 0.5}}s">{{item.emoji}}</text><text class="eyebrow">{{item.en}}</text></view>
+    <view class="tile-title" style="font-size:38rpx">{{item.title}}</view>
+    <view class="sub spacer">{{item.desc}}</view>
+    <view class="caption spacer">{{item.action}}</view>
+    <button class="primary full spacer" bindtap="run" data-id="{{item.id}}" disabled="{{busy || !state.online || error}}">执行场景</button>
+  </view>
+  <view class="field-note">这里是手动一键场景；定时与条件规则会在后续版本接入 STM32 本地执行。</view>
+</view>

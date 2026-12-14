@@ -20,4 +20,7 @@ u32  millis(void);
 u32  micros(void);                /* 微秒时间戳（基于 TIM2） */
 u8   bsp_key_scan(void);          /* 返回本次新按下的按键位图，需每 10ms 左右调用 */
 
+/* 灯光调光：TIM6 20kHz 软件 PWM，100 级（200Hz 无可见闪烁）。ch 0=DS0 1=DS1，duty 0~100 */
+void bsp_light_duty(u8 ch, u8 duty);
+
 #endif

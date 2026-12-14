@@ -1,0 +1,26 @@
+<import src="../../templates/common.wxml"/>
+<view class="page {{state.profile.largeText ? 'large' : ''}}">
+  <view class="rise"><view class="eyebrow">CARE IN EVERY DETAIL</view><view class="heading">守护消息</view><view class="sub">有变化，及时知道；有记录，安心回看</view></view>
+  <view class="spacer"/>
+  <template is="notice" data="{{mode,error,loading}}"/>
+  <view class="chip-row rise d1"><button class="chip {{filter === 'all' ? 'active' : ''}}" bindtap="filter" data-filter="all">全部消息</button><button class="chip {{filter === 'unread' ? 'active' : ''}}" bindtap="filter" data-filter="unread">未读 {{state.unread || 0}}</button><button class="chip {{filter === 'journal' ? 'active' : ''}}" bindtap="filter" data-filter="journal">家庭日志 {{state.journalCount || 0}}</button></view>
+
+  <block wx:if="{{state && filter !== 'journal'}}">
+    <view wx:if="{{!state.alertList.length || (filter === 'unread' && !state.unread)}}" class="card empty rise d2"><text class="empty-icon">🕊️</text>暂时没有待查看的消息，家里一切安好</view>
+    <block wx:for="{{state.alertList}}" wx:key="id"><view wx:if="{{filter === 'all' || !item.acknowledged}}" class="card alert-{{item.level}} rise d2">
+      <view class="row"><text class="pill {{item.level === 'warning' ? 'warn' : 'pill-green'}}">{{item.level === 'warning' ? '⚠️ 需要关注' : '🌿 日常动态'}}</text><text class="caption">{{item.time}}</text></view>
+      <view class="list-title spacer">{{item.title}}</view><view class="sub">{{item.detail}}</view>
+      <view class="row spacer"><text class="caption">{{item.acknowledged ? '✓ 已读' : '● 未读'}}</text><button wx:if="{{!item.acknowledged}}" class="secondary small" data-id="{{item.id}}" bindtap="ack" disabled="{{busy || error}}">我已查看</button></view>
+    </view></block>
+    <view class="field-note">标记已读不会关闭蜂鸣器。微信后台订阅消息尚未接入。</view>
+  </block>
+
+  <block wx:if="{{state && filter === 'journal'}}">
+    <view class="card card-warm rise d2"><view class="list-title">📖 家庭日志</view><view class="sub">开灯、场景、报警与恢复，都会自动记下来，保存在这台手机上（最多 300 条）。</view></view>
+    <view wx:if="{{!state.journal.length}}" class="card empty"><text class="empty-icon">📖</text>日志还是空的，家里的点滴会慢慢写进来</view>
+    <block wx:for="{{state.journal}}" wx:key="index">
+      <view wx:if="{{item.showDay}}" class="day-label">{{item.day}}</view>
+      <view class="tl-item"><view class="tl-dot {{item.kind === 'alert' ? (item.level === 'warning' ? 'alert' : 'info') : ''}}"/><view class="tl-body"><view class="row"><text>{{item.title}}</text><text class="caption">{{item.clock}}</text></view></view></view>
+    </block>
+  </block>
+</view>

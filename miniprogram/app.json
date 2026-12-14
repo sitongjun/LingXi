@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/devices/index",
+    "pages/trends/index",
+    "pages/alerts/index",
+    "pages/family/index",
+    "pages/member/index",
+    "pages/settings/index",
+    "pages/scenes/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "灵犀 · 安心相伴",
+    "navigationBarBackgroundColor": "#FFF8F1",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF8F1",
+    "enablePullDownRefresh": true,
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#A99389",
+    "selectedColor": "#E0704A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "守护",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-on.png"
+      },
+      {
+        "pagePath": "pages/devices/index",
+        "text": "设备",
+        "iconPath": "assets/devices.png",
+        "selectedIconPath": "assets/devices-on.png"
+      },
+      {
+        "pagePath": "pages/trends/index",
+        "text": "环境",
+        "iconPath": "assets/trends.png",
+        "selectedIconPath": "assets/trends-on.png"
+      },
+      {
+        "pagePath": "pages/alerts/index",
+        "text": "消息",
+        "iconPath": "assets/alerts.png",
+        "selectedIconPath": "assets/alerts-on.png"
+      },
+      {
+        "pagePath": "pages/family/index",
+        "text": "家人",
+        "iconPath": "assets/family.png",
+        "selectedIconPath": "assets/family-on.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}
